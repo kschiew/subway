@@ -30,6 +30,9 @@ export default defineConfig(({ mode }) => {
       {
         matches: ['https://www.youtube.com/*'],
         js: ['src/content-script.ts'],
+        // YouTube clears the page's network timing list, so the content script
+        // must be listening before the player requests captions.
+        run_at: 'document_start',
       },
     ],
   })
